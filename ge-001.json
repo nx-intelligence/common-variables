@@ -1,0 +1,205 @@
+{
+    "$schema": "./schema.json",
+    "version": "1.0.0",
+    "categories": {
+        "logging": {
+            "description": "Logging and debugging configuration",
+            "variables": [
+                {
+                    "name": "ENABLE_LOGGING",
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable or disable application logging",
+                    "required": false,
+                    "examples": [
+                        "true",
+                        "false"
+                    ]
+                },
+                {
+                    "name": "LOG_LEVEL",
+                    "type": "string",
+                    "default": "info",
+                    "enum": [
+                        "debug",
+                        "info",
+                        "warn",
+                        "error"
+                    ],
+                    "description": "Logging level for the application",
+                    "required": false,
+                    "examples": [
+                        "debug",
+                        "info"
+                    ]
+                },
+                {
+                    "name": "LOG_FORMAT",
+                    "type": "string",
+                    "default": "json",
+                    "enum": [
+                        "json",
+                        "text",
+                        "pretty"
+                    ],
+                    "description": "Output format for logs",
+                    "required": false
+                }
+            ]
+        },
+        "database": {
+            "description": "Database connection configuration",
+            "variables": [
+                {
+                    "name": "DB_HOST",
+                    "type": "string",
+                    "default": "localhost",
+                    "description": "Database host address",
+                    "required": true,
+                    "examples": [
+                        "localhost",
+                        "db.example.com"
+                    ]
+                },
+                {
+                    "name": "DB_PORT",
+                    "type": "port",
+                    "default": 5432,
+                    "description": "Database port number",
+                    "required": false,
+                    "examples": [
+                        "5432",
+                        "3306"
+                    ]
+                },
+                {
+                    "name": "DB_NAME",
+                    "type": "string",
+                    "description": "Database name",
+                    "required": true,
+                    "sensitive": false
+                },
+                {
+                    "name": "DB_USER",
+                    "type": "string",
+                    "description": "Database username",
+                    "required": true,
+                    "sensitive": false
+                },
+                {
+                    "name": "DB_PASSWORD",
+                    "type": "string",
+                    "description": "Database password",
+                    "required": true,
+                    "sensitive": true
+                },
+                {
+                    "name": "DB_SSL",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enable SSL for database connection",
+                    "required": false
+                }
+            ]
+        },
+        "server": {
+            "description": "Server and network configuration",
+            "variables": [
+                {
+                    "name": "PORT",
+                    "type": "port",
+                    "default": 3000,
+                    "description": "Server port number",
+                    "required": false,
+                    "examples": [
+                        "3000",
+                        "8080"
+                    ]
+                },
+                {
+                    "name": "HOST",
+                    "type": "string",
+                    "default": "0.0.0.0",
+                    "description": "Server host address",
+                    "required": false,
+                    "examples": [
+                        "0.0.0.0",
+                        "localhost"
+                    ]
+                },
+                {
+                    "name": "BASE_URL",
+                    "type": "url",
+                    "description": "Base URL for the application",
+                    "required": false,
+                    "examples": [
+                        "http://localhost:3000",
+                        "https://api.example.com"
+                    ]
+                }
+            ]
+        },
+        "performance": {
+            "description": "Performance and resource limits",
+            "variables": [
+                {
+                    "name": "MAX_MEMORY",
+                    "type": "bytes",
+                    "default": "512mb",
+                    "description": "Maximum memory allocation",
+                    "required": false,
+                    "examples": [
+                        "512mb",
+                        "1gb",
+                        "2048mb"
+                    ]
+                },
+                {
+                    "name": "TIMEOUT",
+                    "type": "duration",
+                    "default": "30s",
+                    "description": "Request timeout duration",
+                    "required": false,
+                    "examples": [
+                        "30s",
+                        "1m",
+                        "5m"
+                    ]
+                },
+                {
+                    "name": "MAX_CONNECTIONS",
+                    "type": "nat",
+                    "default": 100,
+                    "description": "Maximum concurrent connections",
+                    "required": false
+                }
+            ]
+        },
+        "features": {
+            "description": "Feature flags and toggles",
+            "variables": [
+                {
+                    "name": "ENABLE_CACHE",
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable response caching",
+                    "required": false
+                },
+                {
+                    "name": "ENABLE_METRICS",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enable metrics collection",
+                    "required": false
+                },
+                {
+                    "name": "ENABLE_TRACING",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enable distributed tracing",
+                    "required": false
+                }
+            ]
+        }
+    }
+}
