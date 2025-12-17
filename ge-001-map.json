@@ -1,0 +1,687 @@
+{
+    "api": {
+        "timeout": "ENV.API_TIMEOUT:duration||30s",
+        "port": "ENV.API_PORT:port||8080",
+        "host": "ENV.API_HOST||0.0.0.0",
+        "allowedCollections": "ENV.API_ALLOWED_COLLECTIONS:array",
+        "mode": "ENV.API_MODE||production",
+        "dataFolder": "ENV.API_DATA_FOLDER||./data",
+        "corsOrigins": "ENV.CORS_ORIGINS:array||*",
+        "rateLimitWindow": "ENV.RATE_LIMIT_WINDOW:duration||1m",
+        "rateLimitMax": "ENV.RATE_LIMIT_MAX:number||100"
+    },
+    "atm": {
+        "enabled": "ENV.ATM_ENABLED:boolean||false",
+        "endpoint": "ENV.ATM_ENDPOINT||ENV.ATM_URL||http://localhost:8081",
+        "token": "ENV.ATM_TOKEN||ENV.ATM_AUTH_TOKEN",
+        "accountId": "ENV.ATM_ACCOUNT_ID||ENV.ACCOUNT_ID",
+        "appSecretKey": "ENV.ATM_APP_SECRET_KEY",
+        "cacheTTL": "ENV.ATM_CACHE_TTL:duration||5m",
+        "cacheBackend": "ENV.ATM_CACHE_BACKEND||memory",
+        "retryAttempts": "ENV.ATM_RETRY_ATTEMPTS:number||3",
+        "retryDelay": "ENV.ATM_RETRY_DELAY:duration||1s",
+        "timeout": "ENV.ATM_TIMEOUT:duration||10s",
+        "autoRefresh": "ENV.ATM_AUTO_REFRESH:boolean||true",
+        "refreshThreshold": "ENV.ATM_REFRESH_THRESHOLD:duration||60s",
+        "fallbackOnError": "ENV.ATM_FALLBACK_ON_ERROR:boolean||true",
+        "maskInLogs": "ENV.ATM_MASK_IN_LOGS:boolean||true"
+    },
+    "ai": {
+        "openai": {
+            "apiKey": "ENV.OPENAI_API_KEY||ATM.SECRET.openai-key",
+            "organizationId": "ENV.OPENAI_ORG_ID||ENV.OPENAI_ORGANIZATION",
+            "endpoint": "ENV.OPENAI_ENDPOINT||ENV.OPENAI_BASE_URL||https://api.openai.com/v1",
+            "model": "ENV.OPENAI_MODEL||gpt-4-turbo-preview",
+            "maxTokens": "ENV.OPENAI_MAX_TOKENS:number||2000",
+            "temperature": "ENV.OPENAI_TEMPERATURE:number||0.7",
+            "timeout": "ENV.OPENAI_TIMEOUT:duration||60s"
+        },
+        "azureOpenai": {
+            "apiKey": "ENV.AZURE_OPENAI_API_KEY||ATM.SECRET.azure-openai-key",
+            "endpoint": "ENV.AZURE_OPENAI_ENDPOINT||ENV.AZURE_OPENAI_BASE_URL",
+            "deploymentName": "ENV.AZURE_OPENAI_DEPLOYMENT||ENV.AZURE_OPENAI_DEPLOYMENT_NAME",
+            "apiVersion": "ENV.AZURE_OPENAI_API_VERSION||2024-02-15-preview",
+            "resourceName": "ENV.AZURE_OPENAI_RESOURCE_NAME",
+            "model": "ENV.AZURE_OPENAI_MODEL",
+            "timeout": "ENV.AZURE_OPENAI_TIMEOUT:duration||60s"
+        },
+        "anthropic": {
+            "apiKey": "ENV.ANTHROPIC_API_KEY||ATM.SECRET.anthropic-key",
+            "endpoint": "ENV.ANTHROPIC_ENDPOINT||ENV.ANTHROPIC_BASE_URL||https://api.anthropic.com",
+            "model": "ENV.ANTHROPIC_MODEL||claude-3-5-sonnet-20241022",
+            "maxTokens": "ENV.ANTHROPIC_MAX_TOKENS:number||4096",
+            "temperature": "ENV.ANTHROPIC_TEMPERATURE:number||0.7",
+            "timeout": "ENV.ANTHROPIC_TIMEOUT:duration||60s",
+            "version": "ENV.ANTHROPIC_VERSION||2023-06-01"
+        },
+        "google": {
+            "apiKey": "ENV.GOOGLE_API_KEY||ENV.GOOGLE_AI_API_KEY||ATM.SECRET.google-ai-key",
+            "endpoint": "ENV.GOOGLE_AI_ENDPOINT||https://generativelanguage.googleapis.com",
+            "model": "ENV.GOOGLE_AI_MODEL||gemini-pro",
+            "projectId": "ENV.GOOGLE_CLOUD_PROJECT||ENV.GCP_PROJECT_ID",
+            "location": "ENV.GOOGLE_AI_LOCATION||us-central1",
+            "timeout": "ENV.GOOGLE_AI_TIMEOUT:duration||60s"
+        },
+        "vertexAi": {
+            "projectId": "ENV.VERTEX_PROJECT_ID||ENV.GOOGLE_CLOUD_PROJECT",
+            "location": "ENV.VERTEX_LOCATION||ENV.VERTEX_AI_LOCATION||us-central1",
+            "credentialsPath": "ENV.VERTEX_CREDENTIALS_PATH||ENV.GOOGLE_APPLICATION_CREDENTIALS",
+            "model": "ENV.VERTEX_MODEL||gemini-pro",
+            "endpoint": "ENV.VERTEX_ENDPOINT",
+            "timeout": "ENV.VERTEX_TIMEOUT:duration||60s"
+        },
+        "xai": {
+            "apiKey": "ENV.XAI_API_KEY||ENV.GROK_API_KEY||ATM.SECRET.grok-key",
+            "endpoint": "ENV.XAI_ENDPOINT||ENV.GROK_ENDPOINT||https://api.x.ai/v1",
+            "model": "ENV.XAI_MODEL||ENV.GROK_MODEL||grok-beta",
+            "timeout": "ENV.XAI_TIMEOUT:duration||60s"
+        },
+        "cohere": {
+            "apiKey": "ENV.COHERE_API_KEY||ATM.SECRET.cohere-key",
+            "endpoint": "ENV.COHERE_ENDPOINT||https://api.cohere.ai",
+            "model": "ENV.COHERE_MODEL||command-r-plus",
+            "timeout": "ENV.COHERE_TIMEOUT:duration||60s"
+        },
+        "mistral": {
+            "apiKey": "ENV.MISTRAL_API_KEY||ATM.SECRET.mistral-key",
+            "endpoint": "ENV.MISTRAL_ENDPOINT||https://api.mistral.ai",
+            "model": "ENV.MISTRAL_MODEL||mistral-large-latest",
+            "timeout": "ENV.MISTRAL_TIMEOUT:duration||60s"
+        },
+        "perplexity": {
+            "apiKey": "ENV.PERPLEXITY_API_KEY||ATM.SECRET.perplexity-key",
+            "endpoint": "ENV.PERPLEXITY_ENDPOINT||https://api.perplexity.ai",
+            "model": "ENV.PERPLEXITY_MODEL||llama-3.1-sonar-large-128k-online",
+            "timeout": "ENV.PERPLEXITY_TIMEOUT:duration||60s"
+        },
+        "groq": {
+            "apiKey": "ENV.GROQ_API_KEY||ATM.SECRET.groq-key",
+            "endpoint": "ENV.GROQ_ENDPOINT||https://api.groq.com/openai/v1",
+            "model": "ENV.GROQ_MODEL||mixtral-8x7b-32768",
+            "timeout": "ENV.GROQ_TIMEOUT:duration||30s"
+        },
+        "together": {
+            "apiKey": "ENV.TOGETHER_API_KEY||ATM.SECRET.together-key",
+            "endpoint": "ENV.TOGETHER_ENDPOINT||https://api.together.xyz",
+            "model": "ENV.TOGETHER_MODEL||mistralai/Mixtral-8x7B-Instruct-v0.1",
+            "timeout": "ENV.TOGETHER_TIMEOUT:duration||60s"
+        },
+        "replicate": {
+            "apiKey": "ENV.REPLICATE_API_KEY||ENV.REPLICATE_API_TOKEN||ATM.SECRET.replicate-key",
+            "endpoint": "ENV.REPLICATE_ENDPOINT||https://api.replicate.com/v1",
+            "model": "ENV.REPLICATE_MODEL",
+            "timeout": "ENV.REPLICATE_TIMEOUT:duration||300s"
+        },
+        "huggingface": {
+            "apiKey": "ENV.HUGGINGFACE_API_KEY||ENV.HF_TOKEN||ATM.SECRET.huggingface-key",
+            "endpoint": "ENV.HUGGINGFACE_ENDPOINT||https://api-inference.huggingface.co",
+            "model": "ENV.HUGGINGFACE_MODEL||meta-llama/Llama-2-70b-chat-hf",
+            "timeout": "ENV.HUGGINGFACE_TIMEOUT:duration||60s"
+        },
+        "bedrock": {
+            "region": "ENV.BEDROCK_REGION||ENV.AWS_REGION||us-east-1",
+            "accessKeyId": "ENV.BEDROCK_ACCESS_KEY_ID||ENV.AWS_ACCESS_KEY_ID||ATM.SECRET.aws-access-key",
+            "secretAccessKey": "ENV.BEDROCK_SECRET_ACCESS_KEY||ENV.AWS_SECRET_ACCESS_KEY||ATM.SECRET.aws-secret-key",
+            "model": "ENV.BEDROCK_MODEL||anthropic.claude-3-sonnet-20240229-v1:0",
+            "endpoint": "ENV.BEDROCK_ENDPOINT",
+            "timeout": "ENV.BEDROCK_TIMEOUT:duration||60s"
+        },
+        "fireworks": {
+            "apiKey": "ENV.FIREWORKS_API_KEY||ATM.SECRET.fireworks-key",
+            "endpoint": "ENV.FIREWORKS_ENDPOINT||https://api.fireworks.ai/inference/v1",
+            "model": "ENV.FIREWORKS_MODEL||accounts/fireworks/models/llama-v3-70b-instruct",
+            "timeout": "ENV.FIREWORKS_TIMEOUT:duration||60s"
+        },
+        "anyscale": {
+            "apiKey": "ENV.ANYSCALE_API_KEY||ATM.SECRET.anyscale-key",
+            "endpoint": "ENV.ANYSCALE_ENDPOINT||https://api.endpoints.anyscale.com/v1",
+            "model": "ENV.ANYSCALE_MODEL||meta-llama/Llama-2-70b-chat-hf",
+            "timeout": "ENV.ANYSCALE_TIMEOUT:duration||60s"
+        },
+        "deepseek": {
+            "apiKey": "ENV.DEEPSEEK_API_KEY||ATM.SECRET.deepseek-key",
+            "endpoint": "ENV.DEEPSEEK_ENDPOINT||https://api.deepseek.com",
+            "model": "ENV.DEEPSEEK_MODEL||deepseek-chat",
+            "timeout": "ENV.DEEPSEEK_TIMEOUT:duration||60s"
+        },
+        "moonshot": {
+            "apiKey": "ENV.MOONSHOT_API_KEY||ENV.KIMI_API_KEY||ATM.SECRET.moonshot-key",
+            "endpoint": "ENV.MOONSHOT_ENDPOINT||ENV.KIMI_ENDPOINT||https://api.moonshot.cn/v1",
+            "model": "ENV.MOONSHOT_MODEL||ENV.KIMI_MODEL||moonshot-v1-8k",
+            "timeout": "ENV.MOONSHOT_TIMEOUT:duration||60s"
+        },
+        "baidu": {
+            "apiKey": "ENV.BAIDU_API_KEY||ENV.ERNIE_API_KEY||ATM.SECRET.baidu-key",
+            "secretKey": "ENV.BAIDU_SECRET_KEY||ENV.ERNIE_SECRET_KEY||ATM.SECRET.baidu-secret",
+            "endpoint": "ENV.BAIDU_ENDPOINT||https://aip.baidubce.com",
+            "model": "ENV.BAIDU_MODEL||ERNIE-Bot-4",
+            "timeout": "ENV.BAIDU_TIMEOUT:duration||60s"
+        },
+        "alibaba": {
+            "apiKey": "ENV.ALIBABA_API_KEY||ENV.QWEN_API_KEY||ENV.DASHSCOPE_API_KEY||ATM.SECRET.alibaba-key",
+            "endpoint": "ENV.ALIBABA_ENDPOINT||ENV.DASHSCOPE_ENDPOINT||https://dashscope.aliyuncs.com/api/v1",
+            "model": "ENV.ALIBABA_MODEL||ENV.QWEN_MODEL||qwen-turbo",
+            "timeout": "ENV.ALIBABA_TIMEOUT:duration||60s"
+        },
+        "zhipu": {
+            "apiKey": "ENV.ZHIPU_API_KEY||ENV.GLM_API_KEY||ATM.SECRET.zhipu-key",
+            "endpoint": "ENV.ZHIPU_ENDPOINT||https://open.bigmodel.cn/api/paas/v4",
+            "model": "ENV.ZHIPU_MODEL||glm-4",
+            "timeout": "ENV.ZHIPU_TIMEOUT:duration||60s"
+        },
+        "openrouter": {
+            "apiKey": "ENV.OPENROUTER_API_KEY||ATM.SECRET.openrouter-key",
+            "endpoint": "ENV.OPENROUTER_ENDPOINT||https://openrouter.ai/api/v1",
+            "model": "ENV.OPENROUTER_MODEL||anthropic/claude-3-opus",
+            "siteName": "ENV.OPENROUTER_SITE_NAME",
+            "siteUrl": "ENV.OPENROUTER_SITE_URL",
+            "timeout": "ENV.OPENROUTER_TIMEOUT:duration||60s"
+        },
+        "ai21": {
+            "apiKey": "ENV.AI21_API_KEY||ATM.SECRET.ai21-key",
+            "endpoint": "ENV.AI21_ENDPOINT||https://api.ai21.com/studio/v1",
+            "model": "ENV.AI21_MODEL||jamba-instruct",
+            "timeout": "ENV.AI21_TIMEOUT:duration||60s"
+        },
+        "cloudflare": {
+            "accountId": "ENV.CLOUDFLARE_ACCOUNT_ID",
+            "apiKey": "ENV.CLOUDFLARE_API_KEY||ATM.SECRET.cloudflare-key",
+            "endpoint": "ENV.CLOUDFLARE_AI_ENDPOINT",
+            "model": "ENV.CLOUDFLARE_AI_MODEL||@cf/meta/llama-2-7b-chat-int8",
+            "timeout": "ENV.CLOUDFLARE_TIMEOUT:duration||60s"
+        },
+        "togetherai": {
+            "apiKey": "ENV.TOGETHERAI_API_KEY||ATM.SECRET.togetherai-key",
+            "endpoint": "ENV.TOGETHERAI_ENDPOINT||https://api.together.xyz/v1",
+            "model": "ENV.TOGETHERAI_MODEL||mistralai/Mixtral-8x7B-Instruct-v0.1",
+            "timeout": "ENV.TOGETHERAI_TIMEOUT:duration||60s"
+        }
+    },
+    "vectordb": {
+        "pinecone": {
+            "apiKey": "ENV.PINECONE_API_KEY||ATM.SECRET.pinecone-key",
+            "environment": "ENV.PINECONE_ENVIRONMENT||ENV.PINECONE_ENV",
+            "index": "ENV.PINECONE_INDEX",
+            "namespace": "ENV.PINECONE_NAMESPACE",
+            "timeout": "ENV.PINECONE_TIMEOUT:duration||30s"
+        },
+        "weaviate": {
+            "url": "ENV.WEAVIATE_URL||ENV.WEAVIATE_HOST||http://localhost:8080",
+            "apiKey": "ENV.WEAVIATE_API_KEY||ATM.SECRET.weaviate-key",
+            "scheme": "ENV.WEAVIATE_SCHEME||http",
+            "timeout": "ENV.WEAVIATE_TIMEOUT:duration||30s"
+        },
+        "qdrant": {
+            "url": "ENV.QDRANT_URL||ENV.QDRANT_HOST||http://localhost:6333",
+            "apiKey": "ENV.QDRANT_API_KEY||ATM.SECRET.qdrant-key",
+            "collectionName": "ENV.QDRANT_COLLECTION",
+            "timeout": "ENV.QDRANT_TIMEOUT:duration||30s"
+        },
+        "milvus": {
+            "address": "ENV.MILVUS_ADDRESS||ENV.MILVUS_HOST||localhost:19530",
+            "username": "ENV.MILVUS_USERNAME||ENV.MILVUS_USER",
+            "password": "ENV.MILVUS_PASSWORD||ATM.SECRET.milvus-password",
+            "database": "ENV.MILVUS_DATABASE||default",
+            "timeout": "ENV.MILVUS_TIMEOUT:duration||30s"
+        },
+        "chroma": {
+            "url": "ENV.CHROMA_URL||ENV.CHROMA_HOST||http://localhost:8000",
+            "apiKey": "ENV.CHROMA_API_KEY||ATM.SECRET.chroma-key",
+            "tenant": "ENV.CHROMA_TENANT||default_tenant",
+            "database": "ENV.CHROMA_DATABASE||default_database",
+            "timeout": "ENV.CHROMA_TIMEOUT:duration||30s"
+        },
+        "supabase": {
+            "url": "ENV.SUPABASE_URL",
+            "apiKey": "ENV.SUPABASE_ANON_KEY||ENV.SUPABASE_SERVICE_KEY||ATM.SECRET.supabase-key",
+            "table": "ENV.SUPABASE_VECTOR_TABLE||documents",
+            "timeout": "ENV.SUPABASE_TIMEOUT:duration||30s"
+        },
+        "elasticsearch": {
+            "node": "ENV.ELASTICSEARCH_NODE||ENV.ELASTICSEARCH_URL||http://localhost:9200",
+            "username": "ENV.ELASTICSEARCH_USERNAME||ENV.ELASTIC_USERNAME",
+            "password": "ENV.ELASTICSEARCH_PASSWORD||ENV.ELASTIC_PASSWORD||ATM.SECRET.elasticsearch-password",
+            "cloudId": "ENV.ELASTICSEARCH_CLOUD_ID",
+            "apiKey": "ENV.ELASTICSEARCH_API_KEY||ATM.SECRET.elasticsearch-key",
+            "index": "ENV.ELASTICSEARCH_INDEX",
+            "timeout": "ENV.ELASTICSEARCH_TIMEOUT:duration||30s"
+        }
+    },
+    "database": {
+        "mysql": {
+            "host": "ENV.MYSQL_HOST||localhost",
+            "port": "ENV.MYSQL_PORT:port||3306",
+            "database": "ENV.MYSQL_DATABASE||ENV.MYSQL_DB",
+            "user": "ENV.MYSQL_USER||root",
+            "password": "ENV.MYSQL_PASSWORD||ATM.SECRET.mysql-password",
+            "connectionString": "ENV.MYSQL_URL",
+            "charset": "ENV.MYSQL_CHARSET||utf8mb4",
+            "timeout": "ENV.MYSQL_TIMEOUT:duration||30s"
+        },
+        "mongodb": {
+            "uri": "ENV.MONGO_URI||ENV.MONGO_URL||ENV.XRONOX_MONGO_URI||ENV.MONGODB_URI||ATM.SECRET.mongo-uri",
+            "database": "ENV.MONGO_DB||ENV.MONGO_DB_NAME||ENV.MONGODB_DB||ENV.DB_NAME",
+            "logsDatabase": "ENV.MONGO_LOGS_DB||ENV.MONGO_DB||logs-db",
+            "logsCollection": "ENV.MONGO_LOGS_COLLECTION||ENV.MONGO_AI_LOGS_COLLECTION||cognitive-activities",
+            "roles": {
+                "runtime": {
+                    "connectionString": "ENV.RUNTIME_MONGO_URI||ENV.MONGO_URI||ENV.MONGO_URL||ENV.XRONOX_MONGO_URI",
+                    "database": "ENV.RUNTIME_MONGO_DB||ENV.MONGO_LOGS_DB||ENV.MONGO_DB||logs-db",
+                    "collection": "ENV.RUNTIME_MONGO_COLLECTION||ENV.MONGO_LOGS_COLLECTION||ENV.MONGO_AI_LOGS_COLLECTION||cognitive-activities"
+                },
+                "metadata": {
+                    "connectionString": "ENV.METADATA_MONGO_URI||ENV.METADATA_DB_URI||ENV.MONGO_URI||ENV.MONGO_URL||ENV.XRONOX_MONGO_URI",
+                    "database": "ENV.METADATA_MONGO_DB||ENV.MONGO_METADATA_DB||ENV.MONGO_AGENTIC_DB||ENV.MONGO_DB||metadata"
+                },
+                "knowledge": {
+                    "connectionString": "ENV.KNOWLEDGE_MONGO_URI||ENV.MONGO_URI||ENV.MONGO_URL||ENV.XRONOX_MONGO_URI",
+                    "database": "ENV.MONGO_KNOWLEDGE_DB||ENV.KNOWLEDGE_MONGO_DB||ENV.MONGO_DB||knowledge"
+                },
+                "memory": {
+                    "connectionString": "ENV.MEMORY_MONGO_URI||ENV.MONGO_URI||ENV.MONGO_URL||ENV.XRONOX_MONGO_URI",
+                    "database": "ENV.MONGO_MEMORY_DB||ENV.MEMORY_MONGO_DB||ENV.MONGO_DB||memory"
+                }
+            },
+            "user": "ENV.MONGO_USER||ENV.MONGODB_USER",
+            "password": "ENV.MONGO_PASSWORD||ENV.MONGODB_PASSWORD||ATM.SECRET.mongo-password",
+            "authSource": "ENV.MONGO_AUTH_SOURCE||admin",
+            "replicaSet": "ENV.MONGO_REPLICA_SET",
+            "mappedOnly": "ENV.MONGO_MAPPED_ONLY:boolean||false",
+            "maxPoolSize": "ENV.MONGO_MAX_POOL_SIZE:number||10",
+            "timeout": "ENV.MONGO_TIMEOUT:duration||30s"
+        },
+        "redis": {
+            "url": "ENV.REDIS_URL||ENV.REDIS_URI",
+            "host": "ENV.REDIS_HOST||localhost",
+            "port": "ENV.REDIS_PORT:port||6379",
+            "password": "ENV.REDIS_PASSWORD||ATM.SECRET.redis-password",
+            "database": "ENV.REDIS_DB:number||0",
+            "tls": "ENV.REDIS_TLS:boolean||false",
+            "keyPrefix": "ENV.REDIS_KEY_PREFIX",
+            "timeout": "ENV.REDIS_TIMEOUT:duration||10s"
+        },
+        "sqlite": {
+            "path": "ENV.SQLITE_PATH||ENV.SQLITE_DATABASE||./data.db",
+            "mode": "ENV.SQLITE_MODE||readwrite",
+            "timeout": "ENV.SQLITE_TIMEOUT:duration||5s"
+        },
+        "cockroachdb": {
+            "connectionString": "ENV.COCKROACH_URL||ENV.COCKROACHDB_URL",
+            "host": "ENV.COCKROACH_HOST",
+            "port": "ENV.COCKROACH_PORT:port||26257",
+            "database": "ENV.COCKROACH_DATABASE",
+            "user": "ENV.COCKROACH_USER",
+            "password": "ENV.COCKROACH_PASSWORD||ATM.SECRET.cockroach-password",
+            "sslMode": "ENV.COCKROACH_SSL_MODE||require",
+            "timeout": "ENV.COCKROACH_TIMEOUT:duration||30s"
+        },
+        "dynamodb": {
+            "region": "ENV.DYNAMODB_REGION||ENV.AWS_REGION||us-east-1",
+            "accessKeyId": "ENV.DYNAMODB_ACCESS_KEY_ID||ENV.AWS_ACCESS_KEY_ID||ATM.SECRET.aws-access-key",
+            "secretAccessKey": "ENV.DYNAMODB_SECRET_ACCESS_KEY||ENV.AWS_SECRET_ACCESS_KEY||ATM.SECRET.aws-secret-key",
+            "endpoint": "ENV.DYNAMODB_ENDPOINT",
+            "tableName": "ENV.DYNAMODB_TABLE_NAME",
+            "timeout": "ENV.DYNAMODB_TIMEOUT:duration||30s"
+        },
+        "cassandra": {
+            "contactPoints": "ENV.CASSANDRA_CONTACT_POINTS:array||localhost",
+            "localDataCenter": "ENV.CASSANDRA_LOCAL_DATACENTER||datacenter1",
+            "keyspace": "ENV.CASSANDRA_KEYSPACE",
+            "username": "ENV.CASSANDRA_USERNAME",
+            "password": "ENV.CASSANDRA_PASSWORD||ATM.SECRET.cassandra-password",
+            "timeout": "ENV.CASSANDRA_TIMEOUT:duration||30s"
+        },
+        "neo4j": {
+            "uri": "ENV.NEO4J_URI||bolt://localhost:7687",
+            "username": "ENV.NEO4J_USERNAME||neo4j",
+            "password": "ENV.NEO4J_PASSWORD||ATM.SECRET.neo4j-password",
+            "database": "ENV.NEO4J_DATABASE||neo4j",
+            "encrypted": "ENV.NEO4J_ENCRYPTED:boolean||false",
+            "timeout": "ENV.NEO4J_TIMEOUT:duration||30s"
+        }
+    },
+    "dataTier": {
+        "mode": "ENV.DATATIER_MODE||ENV.DATA_TIER_MODE||nx-mongo",
+        "engine": "ENV.DATATIER_ENGINE||ENV.DATA_TIER_ENGINE",
+        "xronox": {
+            "enabled": "ENV.XRONOX_ENABLED:boolean||false",
+            "config": "ENV.XRONOX_CONFIG",
+            "mode": "ENV.XRONOX_MODE||ENV.DATATIER_MODE"
+        },
+        "nxMongo": {
+            "enabled": "ENV.NX_MONGO_ENABLED:boolean||false",
+            "config": "ENV.NX_MONGO_CONFIG",
+            "mode": "ENV.NX_MONGO_MODE||ENV.DATATIER_MODE"
+        }
+    },
+    "xronox": {
+        "mongo": {
+            "uri": "ENV.XRONOX_MONGO_URI||ENV.MONGO_URI||ENV.MONGO_URL",
+            "database": "ENV.XRONOX_MONGO_DB||ENV.MONGO_KNOWLEDGE_DB||ENV.MONGO_DB||core",
+            "alias": "ENV.XRONOX_MONGO_ALIAS||ENV.MONGO_ALIAS||mongo-primary"
+        }
+    },
+    "contentRegistry": {
+        "local": {
+            "path": "ENV.CONTENT_REGISTRY_LOCAL_PATH||./test-instructions",
+            "basePath": "ENV.CONTENT_REGISTRY_BASE_PATH||"
+        },
+        "github": {
+            "token": "ENV.GITHUB_TOKEN",
+            "repoUrl": "ENV.GITHUB_REPO_URL||ENV.CONTENT_REGISTRY_REPO",
+            "owner": "ENV.GITHUB_OWNER",
+            "repo": "ENV.GITHUB_REPO",
+            "branch": "ENV.GITHUB_BRANCH||ENV.CONTENT_REGISTRY_BRANCH||main",
+            "basePath": "ENV.GITHUB_BASE_PATH||ENV.CONTENT_REGISTRY_BASE_PATH||",
+            "mappingFile": "ENV.GITHUB_MAPPING_FILE",
+            "enumsFile": "ENV.GITHUB_ENUMS_FILE"
+        },
+        "s3": {
+            "bucket": "ENV.CONTENT_REGISTRY_S3_BUCKET",
+            "region": "ENV.CONTENT_REGISTRY_AWS_REGION||ENV.AWS_REGION",
+            "accessKeyId": "ENV.CONTENT_REGISTRY_AWS_ACCESS_KEY_ID||ENV.AWS_ACCESS_KEY_ID",
+            "secretAccessKey": "ENV.CONTENT_REGISTRY_AWS_SECRET_ACCESS_KEY||ENV.AWS_SECRET_ACCESS_KEY"
+        },
+        "redis": {
+            "host": "ENV.CONTENT_REGISTRY_REDIS_HOST",
+            "port": "ENV.CONTENT_REGISTRY_REDIS_PORT:port||6379",
+            "password": "ENV.CONTENT_REGISTRY_REDIS_PASSWORD",
+            "cacheTTL": "ENV.CONTENT_REGISTRY_CACHE_TTL:duration||5m"
+        }
+    },
+    "storage": {
+        "endpoint": "ENV.S3_ENDPOINT||ENV.SPACE_ENDPOINT||ENV.STORAGE_ENDPOINT",
+        "bucket": "ENV.S3_BUCKET||ENV.SPACE_BUCKET||ENV.STORAGE_BUCKET",
+        "region": "ENV.S3_REGION||ENV.SPACE_REGION||ENV.STORAGE_REGION||us-east-1",
+        "accessKey": "ENV.S3_ACCESS_KEY||ENV.SPACE_ACCESS_KEY||ENV.STORAGE_ACCESS_KEY||ENV.AWS_ACCESS_KEY_ID||ATM.SECRET.s3-access-key",
+        "secretKey": "ENV.S3_SECRET_KEY||ENV.SPACE_SECRET_KEY||ENV.STORAGE_SECRET_KEY||ENV.AWS_SECRET_ACCESS_KEY||ATM.SECRET.s3-secret-key",
+        "backupBucket": "ENV.S3_BACKUP_BUCKET||ENV.SPACE_BACKUP_BUCKET||ENV.STORAGE_BACKUP_BUCKET",
+        "recordsBucket": "ENV.S3_RECORDS_BUCKET||ENV.SPACE_RECORDS_BUCKET||ENV.STORAGE_RECORDS_BUCKET",
+        "contentBucket": "ENV.S3_CONTENT_BUCKET||ENV.SPACE_CONTENT_BUCKET||ENV.STORAGE_CONTENT_BUCKET",
+        "providerType": "ENV.STORAGE_PROVIDER_TYPE||ENV.S3_PROVIDER_TYPE",
+        "provider": "ENV.STORAGE_PROVIDER||ENV.S3_PROVIDER",
+        "forcePathStyle": "ENV.FORCE_PATH_STYLE:boolean||false",
+        "useSSL": "ENV.S3_USE_SSL:boolean||true",
+        "signatureVersion": "ENV.S3_SIGNATURE_VERSION||v4",
+        "timeout": "ENV.S3_TIMEOUT:duration||30s"
+    },
+    "messaging": {
+        "rabbitmq": {
+            "url": "ENV.RABBITMQ_URL||ENV.AMQP_URL",
+            "host": "ENV.RABBITMQ_HOST||localhost",
+            "port": "ENV.RABBITMQ_PORT:port||5672",
+            "username": "ENV.RABBITMQ_USERNAME||ENV.RABBITMQ_USER||guest",
+            "password": "ENV.RABBITMQ_PASSWORD||ATM.SECRET.rabbitmq-password||guest",
+            "vhost": "ENV.RABBITMQ_VHOST||/",
+            "timeout": "ENV.RABBITMQ_TIMEOUT:duration||30s"
+        },
+        "kafka": {
+            "brokers": "ENV.KAFKA_BROKERS:array||localhost:9092",
+            "clientId": "ENV.KAFKA_CLIENT_ID",
+            "groupId": "ENV.KAFKA_GROUP_ID",
+            "username": "ENV.KAFKA_USERNAME||ENV.KAFKA_SASL_USERNAME",
+            "password": "ENV.KAFKA_PASSWORD||ENV.KAFKA_SASL_PASSWORD||ATM.SECRET.kafka-password",
+            "ssl": "ENV.KAFKA_SSL:boolean||false",
+            "saslMechanism": "ENV.KAFKA_SASL_MECHANISM||plain",
+            "timeout": "ENV.KAFKA_TIMEOUT:duration||30s"
+        },
+        "sqs": {
+            "region": "ENV.SQS_REGION||ENV.AWS_REGION||us-east-1",
+            "accessKeyId": "ENV.SQS_ACCESS_KEY_ID||ENV.AWS_ACCESS_KEY_ID||ATM.SECRET.aws-access-key",
+            "secretAccessKey": "ENV.SQS_SECRET_ACCESS_KEY||ENV.AWS_SECRET_ACCESS_KEY||ATM.SECRET.aws-secret-key",
+            "queueUrl": "ENV.SQS_QUEUE_URL",
+            "endpoint": "ENV.SQS_ENDPOINT",
+            "timeout": "ENV.SQS_TIMEOUT:duration||30s"
+        },
+        "pubsub": {
+            "projectId": "ENV.PUBSUB_PROJECT_ID||ENV.GOOGLE_CLOUD_PROJECT",
+            "credentialsPath": "ENV.PUBSUB_CREDENTIALS_PATH||ENV.GOOGLE_APPLICATION_CREDENTIALS",
+            "topic": "ENV.PUBSUB_TOPIC",
+            "subscription": "ENV.PUBSUB_SUBSCRIPTION",
+            "timeout": "ENV.PUBSUB_TIMEOUT:duration||30s"
+        },
+        "nats": {
+            "servers": "ENV.NATS_SERVERS:array||ENV.NATS_URL:array||nats://localhost:4222",
+            "username": "ENV.NATS_USERNAME||ENV.NATS_USER",
+            "password": "ENV.NATS_PASSWORD||ATM.SECRET.nats-password",
+            "token": "ENV.NATS_TOKEN||ATM.SECRET.nats-token",
+            "timeout": "ENV.NATS_TIMEOUT:duration||30s"
+        }
+    },
+    "observability": {
+        "prometheus": {
+            "endpoint": "ENV.PROMETHEUS_ENDPOINT||ENV.PROMETHEUS_URL||http://localhost:9090",
+            "pushgateway": "ENV.PROMETHEUS_PUSHGATEWAY||http://localhost:9091",
+            "timeout": "ENV.PROMETHEUS_TIMEOUT:duration||10s"
+        },
+        "grafana": {
+            "url": "ENV.GRAFANA_URL||http://localhost:3000",
+            "apiKey": "ENV.GRAFANA_API_KEY||ATM.SECRET.grafana-key",
+            "timeout": "ENV.GRAFANA_TIMEOUT:duration||10s"
+        },
+        "datadog": {
+            "apiKey": "ENV.DATADOG_API_KEY||ENV.DD_API_KEY||ATM.SECRET.datadog-key",
+            "appKey": "ENV.DATADOG_APP_KEY||ENV.DD_APP_KEY||ATM.SECRET.datadog-app-key",
+            "site": "ENV.DATADOG_SITE||ENV.DD_SITE||datadoghq.com",
+            "service": "ENV.DATADOG_SERVICE||ENV.DD_SERVICE",
+            "env": "ENV.DATADOG_ENV||ENV.DD_ENV||production",
+            "version": "ENV.DATADOG_VERSION||ENV.DD_VERSION",
+            "timeout": "ENV.DATADOG_TIMEOUT:duration||10s"
+        },
+        "newrelic": {
+            "licenseKey": "ENV.NEW_RELIC_LICENSE_KEY||ATM.SECRET.newrelic-key",
+            "appName": "ENV.NEW_RELIC_APP_NAME",
+            "endpoint": "ENV.NEW_RELIC_ENDPOINT",
+            "timeout": "ENV.NEW_RELIC_TIMEOUT:duration||10s"
+        },
+        "sentry": {
+            "dsn": "ENV.SENTRY_DSN||ATM.SECRET.sentry-dsn",
+            "environment": "ENV.SENTRY_ENVIRONMENT||ENV.SENTRY_ENV||production",
+            "release": "ENV.SENTRY_RELEASE",
+            "tracesSampleRate": "ENV.SENTRY_TRACES_SAMPLE_RATE:number||1.0",
+            "timeout": "ENV.SENTRY_TIMEOUT:duration||10s"
+        },
+        "opentelemetry": {
+            "endpoint": "ENV.OTEL_EXPORTER_OTLP_ENDPOINT||http://localhost:4318",
+            "protocol": "ENV.OTEL_EXPORTER_OTLP_PROTOCOL||grpc",
+            "headers": "ENV.OTEL_EXPORTER_OTLP_HEADERS",
+            "serviceName": "ENV.OTEL_SERVICE_NAME",
+            "timeout": "ENV.OTEL_TIMEOUT:duration||10s"
+        }
+    },
+    "logging": {
+        "level": "ENV.LOG_LEVEL||info",
+        "format": "ENV.LOG_FORMAT||text",
+        "toFile": "ENV.LOG_TO_FILE:boolean||false",
+        "filePath": "ENV.LOG_FILE_PATH||./logs/app.log",
+        "toUnified": "ENV.LOG_TO_UNIFIED:boolean||false",
+        "verbose": "ENV.VERBOSE:boolean||false",
+        "debugNamespace": "ENV.DEBUG_NAMESPACE||ENV.DEBUG",
+        "maxFiles": "ENV.LOG_MAX_FILES:number||10",
+        "maxSize": "ENV.LOG_MAX_SIZE||10m",
+        "compress": "ENV.LOG_COMPRESS:boolean||true"
+    },
+    "activityTracking": {
+        "enableLogging": "ENV.ACTIVITY_TRACKING_ENABLE_LOGGING:boolean||ENV.ENABLE_LOGGING:boolean||true",
+        "writeActivities": "ENV.WRITE_ACTIVITIES:boolean||true"
+    },
+    "email": {
+        "sendgrid": {
+            "apiKey": "ENV.SENDGRID_API_KEY||ATM.SECRET.sendgrid-key",
+            "fromEmail": "ENV.SENDGRID_FROM_EMAIL||ENV.EMAIL_FROM",
+            "fromName": "ENV.SENDGRID_FROM_NAME",
+            "timeout": "ENV.SENDGRID_TIMEOUT:duration||30s"
+        },
+        "mailgun": {
+            "apiKey": "ENV.MAILGUN_API_KEY||ATM.SECRET.mailgun-key",
+            "domain": "ENV.MAILGUN_DOMAIN",
+            "fromEmail": "ENV.MAILGUN_FROM_EMAIL||ENV.EMAIL_FROM",
+            "timeout": "ENV.MAILGUN_TIMEOUT:duration||30s"
+        },
+        "ses": {
+            "region": "ENV.SES_REGION||ENV.AWS_REGION||us-east-1",
+            "accessKeyId": "ENV.SES_ACCESS_KEY_ID||ENV.AWS_ACCESS_KEY_ID||ATM.SECRET.aws-access-key",
+            "secretAccessKey": "ENV.SES_SECRET_ACCESS_KEY||ENV.AWS_SECRET_ACCESS_KEY||ATM.SECRET.aws-secret-key",
+            "fromEmail": "ENV.SES_FROM_EMAIL||ENV.EMAIL_FROM",
+            "timeout": "ENV.SES_TIMEOUT:duration||30s"
+        },
+        "smtp": {
+            "host": "ENV.SMTP_HOST||localhost",
+            "port": "ENV.SMTP_PORT:port||587",
+            "secure": "ENV.SMTP_SECURE:boolean||false",
+            "username": "ENV.SMTP_USERNAME||ENV.SMTP_USER",
+            "password": "ENV.SMTP_PASSWORD||ATM.SECRET.smtp-password",
+            "fromEmail": "ENV.SMTP_FROM_EMAIL||ENV.EMAIL_FROM",
+            "timeout": "ENV.SMTP_TIMEOUT:duration||30s"
+        }
+    },
+    "payment": {
+        "stripe": {
+            "secretKey": "ENV.STRIPE_SECRET_KEY||ATM.SECRET.stripe-secret-key",
+            "publishableKey": "ENV.STRIPE_PUBLISHABLE_KEY||ENV.STRIPE_PUBLIC_KEY",
+            "webhookSecret": "ENV.STRIPE_WEBHOOK_SECRET||ATM.SECRET.stripe-webhook-secret",
+            "apiVersion": "ENV.STRIPE_API_VERSION||2023-10-16",
+            "timeout": "ENV.STRIPE_TIMEOUT:duration||30s"
+        },
+        "paypal": {
+            "clientId": "ENV.PAYPAL_CLIENT_ID",
+            "clientSecret": "ENV.PAYPAL_CLIENT_SECRET||ATM.SECRET.paypal-secret",
+            "mode": "ENV.PAYPAL_MODE||sandbox",
+            "timeout": "ENV.PAYPAL_TIMEOUT:duration||30s"
+        },
+        "square": {
+            "accessToken": "ENV.SQUARE_ACCESS_TOKEN||ATM.SECRET.square-token",
+            "environment": "ENV.SQUARE_ENVIRONMENT||sandbox",
+            "locationId": "ENV.SQUARE_LOCATION_ID",
+            "timeout": "ENV.SQUARE_TIMEOUT:duration||30s"
+        }
+    },
+    "auth": {
+        "auth0": {
+            "domain": "ENV.AUTH0_DOMAIN",
+            "clientId": "ENV.AUTH0_CLIENT_ID",
+            "clientSecret": "ENV.AUTH0_CLIENT_SECRET||ATM.SECRET.auth0-secret",
+            "audience": "ENV.AUTH0_AUDIENCE",
+            "timeout": "ENV.AUTH0_TIMEOUT:duration||30s"
+        },
+        "okta": {
+            "domain": "ENV.OKTA_DOMAIN",
+            "clientId": "ENV.OKTA_CLIENT_ID",
+            "clientSecret": "ENV.OKTA_CLIENT_SECRET||ATM.SECRET.okta-secret",
+            "issuer": "ENV.OKTA_ISSUER",
+            "timeout": "ENV.OKTA_TIMEOUT:duration||30s"
+        },
+        "clerk": {
+            "publishableKey": "ENV.CLERK_PUBLISHABLE_KEY||ENV.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY",
+            "secretKey": "ENV.CLERK_SECRET_KEY||ATM.SECRET.clerk-secret",
+            "frontendApi": "ENV.CLERK_FRONTEND_API",
+            "timeout": "ENV.CLERK_TIMEOUT:duration||30s"
+        },
+        "supabaseAuth": {
+            "url": "ENV.SUPABASE_URL",
+            "anonKey": "ENV.SUPABASE_ANON_KEY",
+            "serviceKey": "ENV.SUPABASE_SERVICE_KEY||ATM.SECRET.supabase-service-key",
+            "jwtSecret": "ENV.SUPABASE_JWT_SECRET||ATM.SECRET.supabase-jwt-secret",
+            "timeout": "ENV.SUPABASE_TIMEOUT:duration||30s"
+        }
+    },
+    "search": {
+        "algolia": {
+            "appId": "ENV.ALGOLIA_APP_ID||ENV.ALGOLIA_APPLICATION_ID",
+            "apiKey": "ENV.ALGOLIA_API_KEY||ENV.ALGOLIA_ADMIN_API_KEY||ATM.SECRET.algolia-key",
+            "searchKey": "ENV.ALGOLIA_SEARCH_KEY||ENV.ALGOLIA_SEARCH_API_KEY",
+            "indexName": "ENV.ALGOLIA_INDEX_NAME",
+            "timeout": "ENV.ALGOLIA_TIMEOUT:duration||30s"
+        },
+        "meilisearch": {
+            "host": "ENV.MEILISEARCH_HOST||http://localhost:7700",
+            "apiKey": "ENV.MEILISEARCH_API_KEY||ENV.MEILI_MASTER_KEY||ATM.SECRET.meilisearch-key",
+            "indexName": "ENV.MEILISEARCH_INDEX_NAME",
+            "timeout": "ENV.MEILISEARCH_TIMEOUT:duration||30s"
+        },
+        "typesense": {
+            "nodes": "ENV.TYPESENSE_NODES:array||http://localhost:8108",
+            "apiKey": "ENV.TYPESENSE_API_KEY||ATM.SECRET.typesense-key",
+            "collectionName": "ENV.TYPESENSE_COLLECTION_NAME",
+            "timeout": "ENV.TYPESENSE_TIMEOUT:duration||30s"
+        }
+    },
+    "cdn": {
+        "cloudflare": {
+            "accountId": "ENV.CLOUDFLARE_ACCOUNT_ID",
+            "apiToken": "ENV.CLOUDFLARE_API_TOKEN||ATM.SECRET.cloudflare-token",
+            "zoneId": "ENV.CLOUDFLARE_ZONE_ID",
+            "timeout": "ENV.CLOUDFLARE_TIMEOUT:duration||30s"
+        },
+        "cloudinary": {
+            "cloudName": "ENV.CLOUDINARY_CLOUD_NAME",
+            "apiKey": "ENV.CLOUDINARY_API_KEY",
+            "apiSecret": "ENV.CLOUDINARY_API_SECRET||ATM.SECRET.cloudinary-secret",
+            "uploadPreset": "ENV.CLOUDINARY_UPLOAD_PRESET",
+            "timeout": "ENV.CLOUDINARY_TIMEOUT:duration||60s"
+        },
+        "imagekit": {
+            "publicKey": "ENV.IMAGEKIT_PUBLIC_KEY",
+            "privateKey": "ENV.IMAGEKIT_PRIVATE_KEY||ATM.SECRET.imagekit-key",
+            "urlEndpoint": "ENV.IMAGEKIT_URL_ENDPOINT",
+            "timeout": "ENV.IMAGEKIT_TIMEOUT:duration||30s"
+        }
+    },
+    "analytics": {
+        "ga": {
+            "measurementId": "ENV.GA_MEASUREMENT_ID||ENV.GOOGLE_ANALYTICS_ID",
+            "apiSecret": "ENV.GA_API_SECRET||ATM.SECRET.ga-secret",
+            "timeout": "ENV.GA_TIMEOUT:duration||10s"
+        },
+        "mixpanel": {
+            "token": "ENV.MIXPANEL_TOKEN||ATM.SECRET.mixpanel-token",
+            "apiSecret": "ENV.MIXPANEL_API_SECRET||ATM.SECRET.mixpanel-secret",
+            "timeout": "ENV.MIXPANEL_TIMEOUT:duration||10s"
+        },
+        "segment": {
+            "writeKey": "ENV.SEGMENT_WRITE_KEY||ATM.SECRET.segment-key",
+            "timeout": "ENV.SEGMENT_TIMEOUT:duration||10s"
+        },
+        "posthog": {
+            "apiKey": "ENV.POSTHOG_API_KEY||ATM.SECRET.posthog-key",
+            "host": "ENV.POSTHOG_HOST||https://app.posthog.com",
+            "timeout": "ENV.POSTHOG_TIMEOUT:duration||10s"
+        }
+    },
+    "testing": {
+        "scopedTextFile": "ENV.SCOPED_TEXT_FILE||scoped-text.txt"
+    },
+    "agent": {
+        "id": "ENV.AGENT_ID||xeonox-inference-reasoner"
+    },
+    "featureFlags": {
+        "launchdarkly": {
+            "sdkKey": "ENV.LAUNCHDARKLY_SDK_KEY||ATM.SECRET.launchdarkly-key",
+            "mobileKey": "ENV.LAUNCHDARKLY_MOBILE_KEY",
+            "timeout": "ENV.LAUNCHDARKLY_TIMEOUT:duration||10s"
+        },
+        "flagsmith": {
+            "environmentKey": "ENV.FLAGSMITH_ENVIRONMENT_KEY||ATM.SECRET.flagsmith-key",
+            "apiUrl": "ENV.FLAGSMITH_API_URL||https://edge.api.flagsmith.com/api/v1",
+            "timeout": "ENV.FLAGSMITH_TIMEOUT:duration||10s"
+        }
+    },
+    "deployment": {
+        "vercel": {
+            "token": "ENV.VERCEL_TOKEN||ATM.SECRET.vercel-token",
+            "orgId": "ENV.VERCEL_ORG_ID",
+            "projectId": "ENV.VERCEL_PROJECT_ID",
+            "timeout": "ENV.VERCEL_TIMEOUT:duration||30s"
+        },
+        "netlify": {
+            "authToken": "ENV.NETLIFY_AUTH_TOKEN||ATM.SECRET.netlify-token",
+            "siteId": "ENV.NETLIFY_SITE_ID",
+            "timeout": "ENV.NETLIFY_TIMEOUT:duration||30s"
+        },
+        "dockerhub": {
+            "username": "ENV.DOCKER_USERNAME||ENV.DOCKERHUB_USERNAME",
+            "token": "ENV.DOCKER_TOKEN||ENV.DOCKERHUB_TOKEN||ATM.SECRET.dockerhub-token",
+            "timeout": "ENV.DOCKER_TIMEOUT:duration||30s"
+        }
+    }
+}
